@@ -1,0 +1,72 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "deepseek/deepseek-v4-pro",
+  "small_model": "deepseek/deepseek-chat",
+  "autoupdate": true,
+  "permission": {
+    "edit": "allow",
+    "bash": {
+      "*": "allow",
+      "rm -rf *": "ask",
+      "git push --force*": "ask"
+    },
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow"
+    },
+    "webfetch": "allow",
+    "skill": {
+      "*": "allow"
+    },
+    "external_directory": "ask"
+  },
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 10000
+  },
+  "instructions": ["CLAUDE.md"],
+  "watcher": {
+    "ignore": ["target/**", "node_modules/**", ".git/**", "dist/**", "build/**", "__pycache__/**", "*.pyc", "*.pyo", ".next/**", ".nuxt/**", ".output/**", "coverage/**", ".turbo/**", "storybook-static/**"]
+  },
+  "formatter": {},
+  "command": {
+    "review": {
+      "template": "Do a thorough code review of the staged changes (git diff --staged). Check for:\n- Security vulnerabilities\n- Edge cases and error handling gaps\n- Performance issues\n- Test coverage\n- Code style and readability\nReport findings with severity (critical/high/medium/low) and actionable suggestions.",
+      "description": "Review staged changes for quality and security",
+      "agent": "build"
+    },
+    "fix": {
+      "template": "Fix all clippy/lint warnings and errors in the current codebase. Run the appropriate linter for each language present ($ARGUMENTS if specified), fix the issues, then verify no new warnings remain and tests still pass.",
+      "description": "Fix all linter warnings in the codebase",
+      "agent": "build"
+    },
+    "test-all": {
+      "template": "Run the full test suite. Report which tests pass, which fail (with error details), and overall coverage if available. Suggest fixes for any failing tests.",
+      "description": "Run full test suite with coverage",
+      "agent": "build"
+    },
+    "refactor": {
+      "template": "Review $ARGUMENTS for code smells: duplication, long functions, poor naming, tight coupling, primitive obsession. Suggest and apply refactorings to improve maintainability without changing behavior. Run tests after each change.",
+      "description": "Refactor target code for maintainability",
+      "agent": "build"
+    },
+    "a11y": {
+      "template": "Audit $ARGUMENTS for accessibility issues. Check semantic HTML, keyboard navigation, focus management, ARIA usage, color contrast, screen reader support, and touch targets. Report WCAG compliance level (A/AA/AAA) with specific fixes.",
+      "description": "Audit component/page for accessibility (WCAG)",
+      "agent": "build"
+    },
+    "ui-review": {
+      "template": "Review $ARGUMENTS for UI/UX quality. Check visual hierarchy, spacing consistency, typography scale, color usage, responsive behavior, loading/error/empty states, and interaction feedback. Compare against the 60-30-10 color rule and 4px spacing scale.",
+      "description": "Review UI for design quality and usability",
+      "agent": "build"
+    },
+    "perf": {
+      "template": "Profile $ARGUMENTS for performance issues. Check render count, bundle size, network waterfall, image optimization, code splitting, and memoization. Use Lighthouse/DevTools if in a browser context. Report bottlenecks with before/after impact estimates.",
+      "description": "Profile and fix performance bottlenecks",
+      "agent": "build"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Security — never commit secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.cert
+credentials*
+auth.json
+**/node_modules/**/auth.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local overrides (may contain personal paths)
+settings.local.json
